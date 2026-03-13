@@ -1,0 +1,39 @@
+{
+  "name": "desmos-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server that converts natural-language math/stat prompts into validated Desmos graph payloads.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "mcp:dev": "tsx src/index.ts",
+    "mcp:start": "npm run build && node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:watch": "tsx --test --watch tests/*.test.ts"
+  },
+  "keywords": [
+    "mcp",
+    "desmos",
+    "typescript",
+    "node",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
