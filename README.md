@@ -196,10 +196,11 @@ Note: stdout is reserved for MCP transport; diagnostics should go to stderr.
 - Add contract/integration tests against real MCP clients.
 - Add optional expression canonicalization and stricter LaTeX linting.
 
-## Resume-Ready Highlights
+## Technical Notes
 
-- Built a production-style MCP tool server in TypeScript with strict machine-readable contracts.
-- Designed a layered execution pipeline: tool handler -> translator service -> safety gate -> schema validation.
-- Implemented payload sanitization and fallback strategies to improve safe AI tool execution.
-- Added deterministic translator logic with honest graphability classification and ambiguity warnings.
-- Wrote focused tests for validation, sanitization, fallback behavior, translator rules, and tool output shape.
+- TypeScript MCP server with typed tool contracts and STDIO transport.
+- Layered execution: tool handler -> translator service -> sanitization/validation -> structured output.
+- Payload sanitization includes string trimming, viewport clamping, and malformed expression rejection.
+- Deterministic fallback: if a payload fails validation after sanitization, a safe default is returned.
+- Translator classifies prompts as `graphable`, `partially_graphable`, or `not_graphable` with warnings for ambiguity.
+- Tests cover schema validation, sanitization edge cases, fallback behavior, translator rules, and tool output shape.
